@@ -1,0 +1,32 @@
+/**
+ * Name: Phoebe Asase
+ * Student ID: 22451642
+ */
+public class SmsNotification extends Notification implements Schedulable {
+    public SmsNotification(String recipient, String message) {
+        super(recipient, message);
+    }
+
+    @Override
+    public String getChannel() {
+        return "SMS";
+    }
+
+    @Override
+    public boolean isValidRecipient() {
+        String r = getRecipient();
+        return r != null && r.matches("0\\d{9}");
+    }
+
+    @Override
+    public double getCost() {
+        int len = getMessage() == null ? 0 : getMessage().length();
+        int segments = Math.max(1, (len + 159) / 160);
+        return segments * 0.05;
+    }
+
+    @Override
+    public String schedule(String dateTime) {
+        return "SMS scheduled for " + dateTime + " to " + getRecipient();
+    }
+}
